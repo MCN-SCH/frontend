@@ -1,6 +1,6 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { Sun, Moon, ChevronDown } from 'lucide-vue-next'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { Sun, Moon, ChevronDown, Sparkles } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -15,6 +15,20 @@ const emit = defineEmits(['toggleDarkMode', 'toggleLanguage', 'scrollTo'])
 const isScrolled = ref(false)
 const mobileMenuOpen = ref(false)
 const activeSection = ref('home')
+const isAiCenter = computed(() => router.currentRoute.value.path.replace(/\/$/, '') === '/aicr_center')
+
+const switchArea = async (area) => {
+  mobileMenuOpen.value = false
+  openDropdown.value = null
+
+  if (area === 'ai') {
+    if (!isAiCenter.value) await router.push('/aicr_center')
+    return
+  }
+
+  if (isAiCenter.value) await router.push('/')
+  scrollToSection('home')
+}
 const navLinks = [
   { id: 'home', label: 'home' },
   { id: 'about', label: 'about' },
@@ -24,7 +38,6 @@ const navLinks = [
   { id: 'projects', label: 'projects' },
   { id: 'news', label: 'news' },
   { id: 'contact', label: 'contact' },
-  { id: 'aicr-center', label: 'aicr_menu', route: '/aicr_center' },
 ]
 
 const handleScroll = () => {
@@ -159,6 +172,19 @@ onBeforeUnmount(() => {
 
       <!-- RIGHT CONTROLS -->
       <div class="hidden lg:flex items-center gap-3">
+        <!-- Area switch -->
+        <div class="flex items-center rounded-full bg-gray-100 dark:bg-gray-800 p-1" role="group" aria-label="Site area">
+          <button type="button" @click="switchArea('mcn')" :aria-pressed="!isAiCenter"
+            class="rounded-full px-3 py-1.5 text-sm font-medium transition"
+            :class="!isAiCenter ? 'bg-blue-600 text-white shadow' : 'text-gray-600 dark:text-gray-300'">
+            MCN
+          </button>
+          <button type="button" @click="switchArea('ai')" :aria-pressed="isAiCenter"
+            class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition"
+            :class="isAiCenter ? 'bg-blue-600 text-white shadow' : 'text-gray-600 dark:text-gray-300'">
+            AI Center
+          </button>
+        </div>
         <!-- Language -->
         <Locale />
 
@@ -194,11 +220,24 @@ onBeforeUnmount(() => {
         class="lg:hidden border-t border-gray-200 dark:border-gray-700"
       >
         <div class="flex flex-col px-6 py-4 space-y-2">
+          <!-- Area switch -->
+          <div class="flex items-center rounded-full bg-gray-100 dark:bg-gray-800 p-1" role="group" aria-label="Site area">
+            <button type="button" @click="switchArea('mcn')" :aria-pressed="!isAiCenter"
+              class="flex-1 rounded-full px-3 py-2 text-sm font-medium transition"
+              :class="!isAiCenter ? 'bg-blue-600 text-white shadow' : 'text-gray-600 dark:text-gray-300'">
+              MCN
+            </button>
+            <button type="button" @click="switchArea('ai')" :aria-pressed="isAiCenter"
+              class="flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition"
+              :class="isAiCenter ? 'bg-blue-600 text-white shadow' : 'text-gray-600 dark:text-gray-300'">
+              <Sparkles class="h-4 w-4" /> AI Center
+            </button>
+          </div>
           <!-- Navigation Links -->
           <button
             v-for="link in navLinks"
             :key="link.id"
-            @click="scrollToSection(link.id)"
+            @click="handleNavigation(link)"
             class="relative group w-full text-left py-2 text-sm font-medium"
           >
             <span
@@ -256,3 +295,4 @@ onBeforeUnmount(() => {
   transform: translateY(-10px);
 }
 </style>
+

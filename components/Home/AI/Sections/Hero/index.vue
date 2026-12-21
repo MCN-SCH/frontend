@@ -13,6 +13,7 @@ import {
   Microscope,
   Lightbulb,
   FlaskConical,
+  GraduationCap,
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -22,12 +23,11 @@ const props = defineProps({
   },
   title: {
     type: String,
-    default: 'AI Convergence Technology Research Center',
+    default: 'AI Convergence Technology',
   },
   subTitle: {
     type: String,
-    default:
-      'Advancing intelligent technologies through interdisciplinary research, innovation, and collaboration.',
+    default: 'Research Center',
   },
   laboratory: {
     type: String,
@@ -111,476 +111,192 @@ onBeforeUnmount(() => {
     slideInterval = null
   }
 })
+
 </script>
 
 <template>
   <section
-    id="home"
-    class="relative isolate w-full overflow-x-clip bg-transparent text-slate-900 dark:text-white"
+    class="relative isolate flex min-h-screen items-center overflow-hidden text-slate-900 dark:text-slate-100"
+    aria-labelledby="blue-hero-title"
   >
     <div
-      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-sky-100/60 via-blue-100/[0.35] to-sky-100/70 dark:from-blue-950/70 dark:via-slate-950/40 dark:to-blue-950/75"
       aria-hidden="true"
-    >
-      <!-- Overall gradient overlay -->
-      <div
-        class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/60 to-white/60 dark:from-slate-950/80 dark:via-slate-950/15 dark:to-slate-950/50"
-      />
+    ></div>
 
-      <!-- Top-left white / blue glow -->
-      <div
-        class="absolute -left-40 -top-10 h-[500px] w-[500px] rounded-full bg-white/70 blur-[130px] dark:bg-blue-500/15"
-      />
-
-      <!-- Top-right blue glow -->
-      <div
-        class="absolute -right-40 top-40 h-[550px] w-[550px] rounded-full bg-blue-100/50 blur-[140px] dark:bg-indigo-500/15"
-      />
-
-      <!-- Bottom violet glow -->
-      <div
-        class="absolute bottom-0 left-1/3 h-[400px] w-[400px] rounded-full bg-violet-100/45 blur-[130px] dark:bg-violet-500/10"
-      />
-
-      <!-- Center white highlight -->
-      <div
-        class="absolute left-1/2 top-0 h-[250px] w-[80%] -translate-x-1/2 rounded-full bg-white/40 blur-[120px] dark:bg-white/[0.025]"
-      />
-    </div>
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-    <div
-      class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-36 lg:px-10 lg:pb-28 lg:pt-40"
-    >
-      <!-- =================================================
-           HERO INTRODUCTION
-      ================================================== -->
-      <div class="relative z-10 mx-auto max-w-5xl text-center">
-        <!-- University identity -->
-        <div
-          class="mb-8 inline-flex max-w-full items-center gap-3 rounded-full border border-white/60 bg-white/40 px-5 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]"
-        >
-          <span class="relative flex h-2.5 w-2.5 shrink-0">
-            <span
-              class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-50"
-            />
-            <span
-              class="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600"
-            />
-          </span>
-
-          <span
-            class="truncate text-[10px] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-200 sm:text-xs"
-          >
-            {{ laboratory }}
-          </span>
-
-          <Sparkles class="h-3.5 w-3.5 shrink-0 text-blue-500" />
+    <div class="mx-auto w-full max-w-6xl px-5 pb-8 pt-24 sm:px-10">
+      <div class="pb-6 pt-2 text-center">
+        <div class="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.17em] text-blue-700 dark:text-blue-300">
+          <span class="h-px w-8 bg-blue-500/60 dark:bg-blue-300/60"></span>
+          {{ laboratory }}
+          <span class="h-px w-8 bg-blue-500/60 dark:bg-blue-300/60"></span>
         </div>
-
-        <!-- Main heading -->
-        <h1
-          class="mx-auto max-w-5xl break-words text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          {{ title }}
+        <h1 id="blue-hero-title" class="mx-auto mt-5 max-w-5xl text-4xl font-extrabold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+          <span class="block text-slate-900 dark:text-white">{{ title }}</span>
+          <span class="mt-1 block bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 bg-clip-text text-transparent dark:from-blue-300 dark:via-sky-300 dark:to-cyan-300">
+            {{ subTitle }}
+          </span>
         </h1>
-
-        <!-- Main description -->
-        <h1
-          class="mx-auto max-w-5xl break-words text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mt-5 bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400 bg-clip-text text-transparent"
-        >
-          {{ subTitle }}
-          <Sparkles
-            class="w-8 h-8 md:w-10 md:h-10 inline-block ml-3 text-yellow-400"
-          />
-        </h1>
-        <!-- Korean introduction -->
-        <p
-          v-if="showKoreanText"
-          class="mx-auto mt-3 max-w-3xl text-sm leading-7 text-slate-500 dark:text-slate-100 sm:text-base"
-        >
+        <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 dark:from-blue-400 dark:to-cyan-300" aria-hidden="true"></div>
+        <p v-if="showKoreanText" class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg dark:text-blue-100">
           {{ $t('ai_hero_text') }}
         </p>
-
-        <!-- Research keywords -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          <span
-            v-for="keyword in [
-              'Artificial Intelligence',
-              '6G & Networks',
-              'Cloud Computing',
-              'IoT',
-            ]"
-            :key="keyword"
-            class="rounded-full border border-white/60 bg-white/40 px-4 py-2 text-xs font-medium text-slate-600 shadow-sm backdrop-blur-lg dark:border-white/90 dark:bg-white/[0.05] dark:text-slate-300"
-          >
-            {{ keyword }}
-          </span>
-        </div>
-
-        <!-- Call-to-action buttons -->
-        <div
-          class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
-          <button
-            type="button"
-            @click="navigateTo('research')"
-            class="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-xl shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/30 sm:w-auto"
-          >
-            Explore Our Research
-            <ArrowUpRight
-              class="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button type="button" @click="navigateTo('research')"
+            class="inline-flex min-h-[48px] items-center gap-2 rounded-lg bg-blue-700 px-5 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-600">
+            Explore research <ArrowUpRight :size="18" />
           </button>
-
-          <button
-            type="button"
-            @click="navigateTo('contact')"
-            class="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/60 bg-white/40 px-8 py-4 text-sm font-bold text-slate-700 shadow-lg shadow-slate-900/5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/70 dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/10 sm:w-auto"
-          >
-            Collaborate With Us
-            <ArrowUpRight class="h-4 w-4" />
+          <button type="button" @click="navigateTo('contact')"
+            class="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-blue-300/70 bg-white/40 px-5 text-sm font-bold text-blue-800 transition hover:bg-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 dark:border-blue-400/40 dark:bg-blue-900/[0.35] dark:text-blue-200 dark:hover:bg-blue-800/50">
+            Collaborate with us <ArrowUpRight :size="16" />
           </button>
         </div>
       </div>
 
-      <!-- =================================================
-           LIQUID GLASS RESEARCH SHOWCASE
-      ================================================== -->
-
-      <div class="relative z-10 mx-auto mt-20 w-full max-w-6xl sm:mt-24">
-        <!-- Main glass container -->
-        <div
-          class="relative isolate overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl sm:p-8 lg:p-10 dark:border-slate-700/70 dark:bg-slate-950/90 dark:shadow-black/40"
-        >
-          <!-- Background reflections -->
-          <div
-            class="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-blue-400/15 blur-3xl dark:bg-blue-500/15"
-          />
-
-          <div
-            class="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-violet-400/15 blur-3xl dark:bg-violet-500/15"
-          />
-
-          <!-- Subtle dark-mode surface gradient -->
-          <div
-            class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-white/20 via-transparent to-blue-100/20 dark:from-slate-800/40 dark:via-slate-950/10 dark:to-blue-950/30"
-          />
-
-          <div
-            class="relative z-10 grid min-w-0 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center"
-          >
-            <!-- Left showcase introduction -->
-            <div class="min-w-0">
-              <!-- Section label -->
-              <div
-                class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-blue-700 backdrop-blur-md dark:border-blue-400/25 dark:bg-blue-950/80 dark:text-blue-300"
-              >
-                <Sparkles class="h-3.5 w-3.5" />
-                Research Highlights
-              </div>
-
-              <!-- Heading -->
-              <h2
-                class="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl dark:text-slate-50"
-              >
-                Researching Today.
-
-                <span
-                  class="block bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-violet-400"
-                >
-                  Shaping Tomorrow.
-                </span>
-              </h2>
-
-              <!-- Description -->
-              <p
-                class="mt-5 max-w-lg text-sm leading-7 text-slate-700 sm:text-base dark:text-slate-300"
-              >
-                We bring together emerging technologies and interdisciplinary
-                expertise to explore new possibilities in intelligent systems,
-                connected environments, and next-generation computing.
-              </p>
-
-              <!-- Research principles -->
-              <div class="mt-8 space-y-5">
-                <!-- Research & Innovation -->
-                <div class="flex items-start gap-3">
-                  <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-950/80 dark:text-blue-300"
-                  >
-                    <Lightbulb class="h-5 w-5" />
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3
-                      class="text-sm font-bold text-slate-900 dark:text-slate-100"
-                    >
-                      Research & Innovation
-                    </h3>
-
-                    <p
-                      class="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400"
-                    >
-                      Exploring new ideas and emerging technologies.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Global Collaboration -->
-                <div class="flex items-start gap-3">
-                  <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-200/70 bg-violet-50 text-violet-700 dark:border-violet-400/20 dark:bg-violet-950/80 dark:text-violet-300"
-                  >
-                    <Globe2 class="h-5 w-5" />
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3
-                      class="text-sm font-bold text-slate-900 dark:text-slate-100"
-                    >
-                      Global Collaboration
-                    </h3>
-
-                    <p
-                      class="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400"
-                    >
-                      Connecting researchers and interdisciplinary communities.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Practical Applications -->
-                <div class="flex items-start gap-3">
-                  <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-200/70 bg-cyan-50 text-cyan-700 dark:border-cyan-400/20 dark:bg-cyan-950/80 dark:text-cyan-300"
-                  >
-                    <FlaskConical class="h-5 w-5" />
-                  </div>
-
-                  <div class="min-w-0">
-                    <h3
-                      class="text-sm font-bold text-slate-900 dark:text-slate-100"
-                    >
-                      Practical Applications
-                    </h3>
-
-                    <p
-                      class="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400"
-                    >
-                      Translating research into meaningful solutions.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right rotating research card -->
-            <div
-              class="relative flex min-h-[390px] min-w-0 flex-col overflow-hidden rounded-[1.6rem] border border-slate-200/80 bg-slate-50/90 p-6 shadow-inner shadow-slate-900/5 backdrop-blur-xl sm:min-h-[410px] sm:p-8 dark:border-slate-700/70 dark:bg-slate-900/95 dark:shadow-black/30"
-            >
-              <!-- Decorative rings -->
-              <div
-                class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-blue-400/20 dark:border-blue-400/15"
-              />
-
-              <div
-                class="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full border border-blue-400/20 dark:border-blue-400/15"
-              />
-
-              <div
-                class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-violet-400/10 blur-2xl dark:bg-violet-500/15"
-              />
-
-              <!-- Slide category -->
-              <div class="relative flex items-center justify-between gap-3">
-                <span
-                  class="min-w-0 text-[10px] font-bold tracking-[0.16em] text-blue-700 dark:text-blue-300 sm:text-xs"
-                >
-                  {{ activeSlide.category }}
-                </span>
-
-                <span
-                  class="shrink-0 font-mono text-sm font-bold text-slate-500 dark:text-slate-400"
-                >
-                  {{ activeSlide.number }} / 04
-                </span>
-              </div>
-
-              <!-- Active slide content -->
-              <div class="relative flex flex-1 flex-col justify-center py-8">
-                <Transition name="slide-fade" mode="out-in">
-                  <div :key="currentSlide" class="min-w-0">
-                    <!-- Icon -->
-                    <div
-                      class="mb-7 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-200/80 bg-white/90 text-blue-600 shadow-xl shadow-blue-900/10 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-300 dark:shadow-black/30"
-                    >
-                      <component
-                        :is="activeSlide.icon"
-                        class="h-10 w-10"
-                        :stroke-width="1.5"
-                      />
-                    </div>
-
-                    <!-- Slide title -->
-                    <h3
-                      class="max-w-md break-words text-2xl font-bold leading-tight tracking-tight text-slate-950 sm:text-3xl dark:text-white"
-                    >
-                      {{ activeSlide.title }}
-                    </h3>
-
-                    <!-- Korean title -->
-                    <p
-                      v-if="showKoreanText"
-                      class="mt-2 text-sm font-medium text-blue-700 dark:text-blue-300"
-                    >
-                      {{ activeSlide.koreanTitle }}
-                    </p>
-
-                    <!-- Description -->
-                    <p
-                      class="mt-4 max-w-md text-sm leading-7 text-slate-700 dark:text-slate-300"
-                    >
-                      {{ activeSlide.description }}
-                    </p>
-                  </div>
-                </Transition>
-              </div>
-
-              <!-- Research tags -->
-              <div class="relative flex flex-wrap gap-2">
-                <span
-                  v-for="tag in activeSlide.tags"
-                  :key="tag"
-                  class="max-w-full rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[10px] font-semibold text-slate-700 backdrop-blur-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                >
-                  {{ tag }}
-                </span>
-              </div>
-
-              <!-- Carousel controls -->
-              <div
-                class="relative mt-7 flex items-center justify-between gap-4 border-t border-slate-200 pt-5 dark:border-slate-700"
-              >
-                <!-- Slide indicators -->
-                <div class="flex items-center gap-2">
-                  <button
-                    v-for="(slide, index) in slides"
-                    :key="slide.number"
-                    type="button"
-                    @click="goToSlide(index)"
-                    :aria-label="`Go to research highlight ${index + 1}`"
-                    :aria-current="currentSlide === index ? 'true' : undefined"
-                    class="h-1.5 rounded-full transition-all duration-300"
-                    :class="
-                      currentSlide === index
-                        ? 'w-9 bg-blue-600 dark:bg-blue-400'
-                        : 'w-3 bg-slate-300 hover:bg-blue-400 dark:bg-slate-600 dark:hover:bg-blue-400'
-                    "
-                  />
-                </div>
-
-                <!-- Previous / Next -->
-                <div class="flex shrink-0 gap-2">
-                  <button
-                    type="button"
-                    @click="previousSlide"
-                    aria-label="Previous slide"
-                    class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-500/50 dark:hover:bg-slate-700 dark:hover:text-blue-300"
-                  >
-                    <ChevronLeft class="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    @click="nextSlide"
-                    aria-label="Next slide"
-                    class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-500/50 dark:hover:bg-slate-700 dark:hover:text-blue-300"
-                  >
-                    <ChevronRight class="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200/70 bg-white/[0.35] px-4 py-3 backdrop-blur-sm dark:border-blue-400/20 dark:bg-blue-950/[0.35]">
+        <div class="flex items-center gap-3">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-800/60 dark:text-blue-200">
+            <GraduationCap :size="22" :stroke-width="1.7" />
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900 dark:text-white">Soonchunhyang University</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300">University research center</p>
           </div>
         </div>
+        <p class="text-sm font-medium text-blue-800 dark:text-blue-200">
+          Explore our interdisciplinary research areas
+        </p>
       </div>
-
-      <!-- =================================================
-           INFORMATION STRIP
-      ================================================== -->
-
-      <div
-        class="relative z-10 mx-auto mt-8 grid w-full max-w-6xl grid-cols-1 gap-4 sm:grid-cols-3"
+      <section
+        class="rounded-2xl border border-white/80 bg-white/[0.55] p-4 shadow-xl shadow-blue-900/10 backdrop-blur-xl sm:p-6 dark:border-blue-300/20 dark:bg-slate-900/[0.65] dark:shadow-black/25"
+        aria-label="Research highlights"
       >
-        <!-- Research Excellence -->
-        <div
-          class="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/80 bg-white/85 p-5 shadow-lg shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/95 dark:shadow-black/30 dark:hover:border-blue-500/40"
-        >
-          <div
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-blue-50 text-blue-700 transition-colors duration-300 group-hover:bg-blue-100 dark:border-blue-400/20 dark:bg-blue-950/80 dark:text-blue-300 dark:group-hover:bg-blue-900/80"
-          >
-            <Microscope class="h-5 w-5" />
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="h-2 w-2 rounded-full bg-blue-500 ring-4 ring-blue-500/[0.15] dark:bg-blue-400"></span>
+            <h2 class="text-sm font-bold text-blue-800 dark:text-blue-200">Research highlights</h2>
           </div>
-
-          <div class="min-w-0">
-            <p class="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Research Excellence
-            </p>
-
-            <p
-              class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400"
-            >
-              Advancing scientific knowledge
-            </p>
+          <div class="flex gap-2">
+            <button type="button" aria-label="Previous highlight" @click="previousSlide"
+              class="grid h-8 w-8 place-items-center rounded-full border border-blue-300/70 text-blue-700 hover:bg-blue-100/70 dark:border-blue-400/30 dark:text-blue-200 dark:hover:bg-blue-800/50">
+              <ChevronLeft :size="18" />
+            </button>
+            <button type="button" aria-label="Next highlight" @click="nextSlide"
+              class="grid h-8 w-8 place-items-center rounded-full border border-blue-300/70 text-blue-700 hover:bg-blue-100/70 dark:border-blue-400/30 dark:text-blue-200 dark:hover:bg-blue-800/50">
+              <ChevronRight :size="18" />
+            </button>
           </div>
         </div>
 
-        <!-- Global Collaboration -->
-        <div
-          class="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/80 bg-white/85 p-5 shadow-lg shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/95 dark:shadow-black/30 dark:hover:border-violet-500/40"
-        >
-          <div
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-violet-200/70 bg-violet-50 text-violet-700 transition-colors duration-300 group-hover:bg-violet-100 dark:border-violet-400/20 dark:bg-violet-950/80 dark:text-violet-300 dark:group-hover:bg-violet-900/80"
-          >
-            <Globe2 class="h-5 w-5" />
-          </div>
-
-          <div class="min-w-0">
-            <p class="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Global Collaboration
-            </p>
-
-            <p
-              class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400"
-            >
-              Building research partnerships
-            </p>
-          </div>
+        <div class="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <button v-for="(slide, index) in slides" :key="slide.number" type="button"
+            @click="goToSlide(index)" :aria-pressed="currentSlide === index"
+            class="flex items-center gap-3 min-h-[60px] rounded-xl border p-3 text-left text-[11px] font-bold leading-snug tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+            :class="currentSlide === index
+              ? 'border-blue-600 bg-blue-700 text-white dark:border-blue-400 dark:bg-blue-600'
+              : 'border-blue-200/80 bg-white/40 text-slate-700 hover:bg-blue-100/60 dark:border-blue-400/20 dark:bg-blue-950/[0.35] dark:text-blue-100 dark:hover:bg-blue-900/50'">
+            <component :is="slide.icon" class="h-5 w-5 shrink-0" :stroke-width="1.7" />
+            {{ slide.category }}
+          </button>
         </div>
 
-        <!-- Future Innovation -->
-        <div
-          class="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/80 bg-white/85 p-5 shadow-lg shadow-slate-900/5 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700/70 dark:bg-slate-900/95 dark:shadow-black/30 dark:hover:border-cyan-500/40"
-        >
-          <div
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-200/70 bg-cyan-50 text-cyan-700 transition-colors duration-300 group-hover:bg-cyan-100 dark:border-cyan-400/20 dark:bg-cyan-950/80 dark:text-cyan-300 dark:group-hover:bg-cyan-900/80"
-          >
-            <Lightbulb class="h-5 w-5" />
+        <div class="mt-4 min-h-[210px] rounded-xl border border-blue-200/70 bg-blue-50/[0.45] p-3 dark:border-blue-400/20 dark:bg-blue-950/30 sm:p-4">
+          <Transition name="slide-fade" mode="out-in">
+            <div :key="currentSlide" class="grid min-h-[180px] items-stretch gap-4 md:grid-cols-[minmax(200px,0.75fr)_minmax(0,1.6fr)] md:gap-6">
+              <!-- Each topic uses the same preview dimensions. -->
+              <div
+                class="relative flex min-h-[150px] items-center justify-center overflow-hidden rounded-lg border border-blue-300/60 bg-gradient-to-br from-sky-100 via-blue-100 to-indigo-200 text-blue-700 dark:border-blue-400/30 dark:from-blue-950 dark:via-blue-900 dark:to-indigo-950 dark:text-blue-200"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 240 160" class="absolute inset-0 h-full w-full" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <g opacity=".22" stroke-dasharray="3 5">
+                    <circle cx="120" cy="80" r="58" />
+                    <circle cx="120" cy="80" r="43" />
+                    <path d="M15 80h210M120 10v140" />
+                  </g>
+                  <g v-if="currentSlide === 0" opacity=".75">
+                    <path d="M53 47l43 18 24-38 31 36 36-20M53 47l22 57 21-39 24 39 31-41 24 42 12-62M75 104l45 23 55-22M96 65l24 39 31-41M120 27v77" />
+                    <g fill="currentColor">
+                      <circle cx="53" cy="47" r="4" /><circle cx="96" cy="65" r="4" />
+                      <circle cx="120" cy="27" r="4" /><circle cx="151" cy="63" r="4" />
+                      <circle cx="187" cy="43" r="4" /><circle cx="75" cy="104" r="4" />
+                      <circle cx="120" cy="104" r="4" /><circle cx="175" cy="105" r="4" />
+                      <circle cx="120" cy="127" r="4" />
+                    </g>
+                  </g>
+                  <g v-else-if="currentSlide === 1" opacity=".75">
+                    <path d="M120 80L58 43m62 37 61-40m-61 40 65 35m-65-35-62 38M58 43l0 75m123-78 4 75" />
+                    <g fill="currentColor">
+                      <circle cx="120" cy="80" r="7" /><circle cx="58" cy="43" r="5" />
+                      <circle cx="181" cy="40" r="5" /><circle cx="185" cy="115" r="5" />
+                      <circle cx="58" cy="118" r="5" />
+                    </g>
+                  </g>
+                  <g v-else-if="currentSlide === 2" opacity=".8">
+                    <path d="M65 58l55-25 55 25-55 25zM65 58v15l55 25 55-25V58M65 83v15l55 25 55-25V83M65 108l55 25 55-25M120 83v15m0 25v10" />
+                    <circle cx="120" cy="58" r="5" fill="currentColor" />
+                  </g>
+                  <g v-else opacity=".8">
+                    <path d="M120 24l45 17v34c0 29-19 47-45 61-26-14-45-32-45-61V41z" />
+                    <path d="M120 38l32 12v25c0 21-13 36-32 48-19-12-32-27-32-48V50zM106 78l10 10 20-23" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-2 left-3 font-mono text-[10px] font-semibold tracking-widest opacity-80">
+                  FIG. {{ activeSlide.number }}
+                </span>
+              </div>
+
+              <div class="flex min-w-0 flex-col justify-center py-1">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                  <component :is="activeSlide.icon" class="h-4 w-4 shrink-0" />
+                  <span>{{ activeSlide.category }}</span>
+                </div>
+                <h3 class="mt-2 text-xl font-bold leading-tight text-slate-900 sm:text-2xl dark:text-white">
+                  {{ activeSlide.title }}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  {{ activeSlide.description }}
+                </p>
+                <p v-if="showKoreanText" class="mt-1 text-xs text-blue-700 dark:text-blue-300">
+                  {{ activeSlide.koreanTitle }}
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span v-for="tag in activeSlide.tags" :key="tag"
+                    class="rounded-full border border-blue-200 bg-white/60 px-3 py-1 text-xs font-semibold text-blue-800 dark:border-blue-400/25 dark:bg-blue-900/50 dark:text-blue-200">
+                    {{ tag }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </Transition>
+        </div>
+      </section>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3" aria-label="Research center principles">
+        <div class="flex items-center gap-3 rounded-xl border border-blue-200/70 bg-white/[0.4] p-3 dark:border-blue-400/20 dark:bg-slate-900/[0.55]">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-900/70 dark:text-blue-200">
+            <Microscope :size="21" />
           </div>
-
-          <div class="min-w-0">
-            <p class="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Future Innovation
-            </p>
-
-            <p
-              class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400"
-            >
-              Transforming ideas into impact
-            </p>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Research excellence</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Advancing scientific knowledge</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-blue-200/70 bg-white/[0.4] p-3 dark:border-blue-400/20 dark:bg-slate-900/[0.55]">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-900/70 dark:text-blue-200">
+            <Globe2 :size="21" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Global collaboration</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Connecting research communities</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-blue-200/70 bg-white/[0.4] p-3 dark:border-blue-400/20 dark:bg-slate-900/[0.55]">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-900/70 dark:text-blue-200">
+            <Lightbulb :size="21" />
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Future innovation</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Exploring emerging technologies</p>
           </div>
         </div>
       </div>
@@ -589,27 +305,9 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.slide-fade-enter-active,
-.slide-fade-leave-active {
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-.slide-fade-enter-from {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.slide-fade-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
+.slide-fade-enter-active, .slide-fade-leave-active { transition: opacity .18s ease; }
+.slide-fade-enter-from, .slide-fade-leave-to { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .slide-fade-enter-active,
-  .slide-fade-leave-active {
-    transition: none;
-  }
+  .slide-fade-enter-active, .slide-fade-leave-active { transition: none; }
 }
 </style>
