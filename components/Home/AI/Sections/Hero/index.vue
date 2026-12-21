@@ -131,9 +131,9 @@ onBeforeUnmount(() => {
           {{ laboratory }}
           <span class="h-px w-8 bg-blue-500/60 dark:bg-blue-300/60"></span>
         </div>
-        <h1 id="blue-hero-title" class="mx-auto mt-5 max-w-5xl text-4xl font-extrabold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-          <span class="block text-slate-900 dark:text-white">{{ title }}</span>
-          <span class="mt-1 block bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 bg-clip-text text-transparent dark:from-blue-300 dark:via-sky-300 dark:to-cyan-300">
+        <h1 id="blue-hero-title" class="mx-auto mt-5 max-w-7xl text-4xl font-extrabold leading-[1.06] tracking-[-0.055em] sm:text-5xl lg:text-6xl xl:text-7xl">
+          <span class="text-slate-900 dark:text-white">{{ title }}</span>{{ ' ' }}
+          <span class="bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 bg-clip-text text-transparent dark:from-blue-300 dark:via-sky-300 dark:to-cyan-300">
             {{ subTitle }}
           </span>
         </h1>
